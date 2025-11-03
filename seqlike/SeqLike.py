@@ -63,7 +63,7 @@ NT_TYPE = ["NT", "DNA", "RNA"]
 AA_TYPE = ["AA"]
 
 
-class SeqLike(SequenceLike):
+class SeqLike():
     """
     An omnibus object for various representations of biological sequences.
 
