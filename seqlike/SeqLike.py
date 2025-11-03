@@ -1044,6 +1044,7 @@ def record_from(sequence, **kwargs) -> SeqRecord:
 
 
 @dispatch(str)
+@dispatch(str)
 def record_from(sequence, **kwargs) -> SeqRecord:
     """Construct SeqRecord from string-like sequences.
 
@@ -1051,8 +1052,11 @@ def record_from(sequence, **kwargs) -> SeqRecord:
     :param **kwargs: Passed through to SeqRecord constructor.
     :returns: A SeqRecord object.
     """
-    s: Seq = Seq(sequence)
-    return record_from(s, **kwargs)
+    s: SeqRecord = SeqRecord(Seq(sequence), id=str(uuid.uuid4()))
+    for k, v in kwargs.items():
+        setattr(s, k, v)
+    s = add_seqnums_to_letter_annotations(s)
+    return s
 
 
 @dispatch(Seq)
