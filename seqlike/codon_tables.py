@@ -121,10 +121,15 @@ def sort_codon_table_by_frequency(codon_table: dict) -> dict:
         and values codon-probabilty pairs
     :returns: a new nestted dictionary
     """
-    new_codon_table = dict()
-    for letter, codon_frequencies in codon_table.items():
-        new_codon_table[letter] = dict(sorted(codon_frequencies.items(), key=lambda x: x[1], reverse=True))
-    return new_codon_table
+    sorted_table = {}
+    
+    for aa, codon_probs in codon_table.items():
+        # Sort codons by probability in descending order (highest frequency first)
+        sorted_codons = sorted(codon_probs.items(), key=lambda x: x[1], reverse=True)
+        # Convert back to dictionary maintaining the sorted order
+        sorted_table[aa] = dict(sorted_codons)
+    
+    return sorted_table
 
 
 def codon_table_to_codon_map(codon_table: dict, deterministic: bool = True) -> Callable[[SeqLike], SeqLike]:
